@@ -1,0 +1,50 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { how } from '../data/site';
+---
+
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="container stack-lg">
+    <SectionHeading eyebrow={how.eyebrow} title={how.title} id="how-title" />
+    <ol class="steps">
+      {
+        how.steps.map((step, i) => (
+          <li class="step">
+            <span class="step__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="step__title">{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 40px;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 20px;
+  }
+  .step__num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+  .step__title {
+    font-size: 22px;
+  }
+</style>

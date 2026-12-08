@@ -1,0 +1,41 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { generate } from '../data/site';
+---
+
+<section class="section grid-faint" id="generate" aria-labelledby="generate-title">
+  <div class="container stack-lg">
+    <SectionHeading eyebrow={generate.eyebrow} title={generate.title} id="generate-title" />
+    <ul class="cards">
+      {
+        generate.items.map((item) => (
+          <li class="card">
+            <span class="eyebrow">{item.tag}</span>
+            <h3 class="h3">{item.title}</h3>
+            <p class="muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .card {
+    background: var(--bg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+</style>

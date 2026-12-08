@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <span>{site.name.toUpperCase()} · {site.location.toUpperCase()}</span>
+  <span>Synthetic Earth observation data · © {year}</span>
+</footer>
+
+<style>
+  .footer {
+    padding: 32px var(--pad-x);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    color: var(--text-faint);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { useCases } from '../data/site';
+---
+
+<section class="section grid-faint" aria-labelledby="usecases-title">
+  <div class="container stack-lg">
+    <SectionHeading eyebrow={useCases.eyebrow} title={useCases.title} id="usecases-title" />
+    <ul class="usecases">
+      {
+        useCases.items.map((item) => (
+          <li class="usecase">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`/images/${item.image}-640.webp 640w, /images/${item.image}-${item.width}.webp ${item.width}w`}
+                sizes="(max-width: 700px) 100vw, 380px"
+              />
+              <img
+                src={`/images/${item.image}-640.jpg`}
+                srcset={`/images/${item.image}-640.jpg 640w, /images/${item.image}-${item.width}.jpg ${item.width}w`}
+                sizes="(max-width: 700px) 100vw, 380px"
+                alt={item.alt}
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="h3">{item.title}</h3>
+            <p class="muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .usecases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+  }
+  .usecase {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .usecase img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 8px;
+  }
+</style>

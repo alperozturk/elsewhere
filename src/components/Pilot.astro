@@ -1,0 +1,65 @@
+---
+import { pilot } from '../data/site';
+---
+
+<section class="section" id="pilot" aria-labelledby="pilot-title">
+  <div class="container pilot">
+    <div class="pilot__intro">
+      <span class="eyebrow">{pilot.eyebrow}</span>
+      <h2 class="h2" id="pilot-title">{pilot.title}</h2>
+      <p class="lead">{pilot.body}</p>
+    </div>
+    <dl class="timeline">
+      {
+        pilot.rows.map((row) => (
+          <div class="timeline__row">
+            <dt class:list={['timeline__label', { 'is-gate': row.gate }]}>{row.label}</dt>
+            <dd>{row.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .pilot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    align-items: flex-start;
+  }
+  .pilot__intro {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .timeline {
+    flex: 1 1 420px;
+    margin: 0;
+    border: 1px solid var(--line-strong);
+  }
+  .timeline__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline__row:last-child {
+    border-bottom: 0;
+  }
+  .timeline__label {
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .timeline__label.is-gate {
+    color: var(--accent);
+  }
+  dd {
+    margin: 0;
+    color: var(--ink);
+    text-align: right;
+  }
+</style>
