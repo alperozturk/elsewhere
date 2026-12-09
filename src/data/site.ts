@@ -5,9 +5,8 @@ export const site = {
   title: 'Elsewhere — Synthetic data for Earth observation',
   description:
     'Elsewhere generates synthetic satellite data for the places, sensors and events your training data never reached. Train here. Deploy elsewhere.',
-  // TODO: replace placeholders before going live
-  email: '[EMAIL]',
-  pilotPrice: '[PILOT PRICE]',
+  email: 'mail@alperozturk.com',
+  pilotPrice: 'On request',
   location: 'Berlin',
 };
 
@@ -130,7 +129,7 @@ export const faq = {
     },
     {
       q: 'Who owns the generated data?',
-      a: 'You own the datasets we generate for your project. [CONFIRM LICENSING TERMS]',
+      a: 'You own the datasets we generate for your project.',
     },
   ],
 };

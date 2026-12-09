@@ -4,29 +4,26 @@ One-page marketing site for Elsewhere (synthetic Earth observation data), built 
 
 ## Run it
 
-Requires Node.js 18.20+ (22 recommended).
+Requires Node.js 22.23.4 or newer.
 
 ```bash
 npm install
-npm run dev       # local dev server at http://localhost:4321
+npm run dev       # local dev server at http://localhost:4321/elsewhere/
 npm run build     # static output in ./dist
 npm run preview   # serve ./dist locally
 ```
 
 `dist/` is plain HTML, CSS, fonts and images. Upload it to any static host: Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3, or a normal web server. A ready-built copy is included in this zip.
 
+## Deploy
+
+Every push to `main` builds and publishes the site to https://alperozturk.github.io/elsewhere/ via `.github/workflows/deploy.yml`. For a custom domain or another host, update `site` and `base` in `astro.config.mjs`.
+
 ## Edit the content
 
 All copy lives in **`src/data/site.ts`**: hero text, sections, use cases, pilot timeline and FAQ. Components in `src/components/` only handle layout.
 
-Before going live, replace these placeholders:
-
-| Placeholder | Where |
-| --- | --- |
-| `[EMAIL]` | `site.email` in `src/data/site.ts` (used by the "Book a meeting" button) |
-| `[PILOT PRICE]` | `site.pilotPrice` in `src/data/site.ts` |
-| `[CONFIRM LICENSING TERMS]` | last FAQ answer in `src/data/site.ts` |
-| `https://example.com` | `site` in `astro.config.mjs` (canonical URL and social preview) |
+The contact email and pilot price are `site.email` and `site.pilotPrice` in the same file.
 
 The hero "Book a meeting" button scrolls to the contact section; the contact button opens `mailto:`. Swap in a Calendly or Cal.com link there if you prefer.
 

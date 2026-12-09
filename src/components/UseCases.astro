@@ -1,6 +1,8 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import { useCases } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="section grid-faint" aria-labelledby="usecases-title">
@@ -13,12 +15,12 @@ import { useCases } from '../data/site';
             <picture>
               <source
                 type="image/webp"
-                srcset={`/images/${item.image}-640.webp 640w, /images/${item.image}-${item.width}.webp ${item.width}w`}
+                srcset={`${base}images/${item.image}-640.webp 640w, ${base}images/${item.image}-${item.width}.webp ${item.width}w`}
                 sizes="(max-width: 700px) 100vw, 380px"
               />
               <img
-                src={`/images/${item.image}-640.jpg`}
-                srcset={`/images/${item.image}-640.jpg 640w, /images/${item.image}-${item.width}.jpg ${item.width}w`}
+                src={`${base}images/${item.image}-640.jpg`}
+                srcset={`${base}images/${item.image}-640.jpg 640w, ${base}images/${item.image}-${item.width}.jpg ${item.width}w`}
                 sizes="(max-width: 700px) 100vw, 380px"
                 alt={item.alt}
                 width="640"
